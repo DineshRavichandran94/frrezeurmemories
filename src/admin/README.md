@@ -1,6 +1,6 @@
 # Admin application
 
-The admin client is part of the root Vite application. Run `npm run dev` from the project root and open `/admin`; run `npm run build` there to build the public site and admin panel together. For database and API setup, see [../backend/README.md](../backend/README.md).
+The admin client is part of the root Vite application. Run `npm run dev` from the project root and open `/admin`; run `npm run build` there to build the public site and admin panel together. For database and API setup, see [../../backend/README.md](../../backend/README.md).
 
 ## API contract assumptions
 
