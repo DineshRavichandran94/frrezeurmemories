@@ -26,16 +26,27 @@ app.use(helmet({
   crossOriginResourcePolicy: { policy: 'cross-origin' },
   contentSecurityPolicy: env.NODE_ENV === 'production' ? undefined : false
 }));
+
+const validOrigins = [
+  'https://freezeurmemories.in'
+];
+
 app.use(cors({
   origin(origin, callback) {
-    if (!origin || origins.includes('*') || origins.includes(origin)) return callback(null, true);
-    return callback(new AppError(403, 'Origin is not allowed by CORS', null, 'CORS_ORIGIN_DENIED'));
+    if (!origin || validOrigins.includes('*') || validOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+
+    return callback(
+      new AppError(403, 'Origin is not allowed by CORS', null, 'CORS_ORIGIN_DENIED')
+    );
   },
   methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Authorization', 'Content-Type', 'Idempotency-Key'],
   credentials: false,
   maxAge: 600
 }));
+
 app.use(express.json({ limit: '1mb', strict: true }));
 app.use(express.urlencoded({ extended: false, limit: '1mb' }));
 app.use('/uploads', express.static(uploadDirectory, {

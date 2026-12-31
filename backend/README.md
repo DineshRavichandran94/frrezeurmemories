@@ -123,3 +123,5 @@ npm test
 ```
 
 The automated tests cover validation and file-signature behavior. No MySQL service is bundled in the project; database migrations, concurrent reservations, seed execution, and database-backed routes must be verified against a provisioned MySQL instance before deployment.
+#   f r e e z e _ b a c k e n d  
+ 
